@@ -164,7 +164,7 @@ function viewAtt() {
     <input type="month" id="attMonth" value="${attMonth}">
     <div class="sp"></div><button class="btn sm" id="csvAtt">CSV</button>
     <button class="btn sm" id="markAll">تسجيل حضور الكل النهاردة</button></div>
-  <p class="sub">اضغط على الخلية لتغيير الحالة: حضور ← تأخير ← غياب ← إجازة ← فاضي. الجمعة بتتسجل إجازة أسبوعية.</p>
+  <p class="sub">${S.attendance.some(a => a.date.slice(0, 7) === attMonth) ? "" : "مفيش سجلات حضور في الشهر ده — اختار شهر تاني من فوق. "}اضغط على الخلية لتغيير الحالة: حضور ← تأخير ← غياب ← إجازة ← فاضي. الجمعة بتتسجل إجازة أسبوعية.</p>
   <div class="panel gridwrap" style="margin-top:0">
     <table class="attgrid">
       <thead><tr><th style="text-align:right">الموظف</th>${days.map(d => `<th>${d}</th>`).join('')}<th>حضور</th><th>غياب</th></tr></thead>
@@ -314,4 +314,13 @@ $('#fileRestore').onchange = e => {
 };
 document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
 
-S = load(); save(); render();
+S = load(); save();
+(function pickMonth() {
+  const cur = thisMonth();
+  if (!S.attendance.some(a => a.date.slice(0, 7) === cur)) {
+    const d = new Date(+cur.slice(0, 4), +cur.slice(5, 7) - 2, 1);
+    const pm = d.getFullYear() + '-' + pad2(d.getMonth() + 1);
+    if (S.attendance.some(a => a.date.slice(0, 7) === pm)) { attMonth = pm; payMonth = pm; }
+  }
+})();
+render();
