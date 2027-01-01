@@ -46,5 +46,11 @@
     "name": "CommercePilot",
     "tagline": "إدارة متجر إلكتروني: طلبات، منتجات، ربحية كل منتج",
     "status": "ready"
+  },
+  {
+    "slug": "secureops",
+    "name": "SecureOps",
+    "tagline": "أصول وثغرات ومخاطر وخطة معالجة وتقرير أمني",
+    "status": "ready"
   }
 ]
