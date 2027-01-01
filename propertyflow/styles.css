@@ -18,7 +18,7 @@ body{margin:0;background:var(--bg);color:var(--txt);font-family:"Segoe UI",Tahom
 main{padding:18px 20px 60px;max-width:1240px;margin:0 auto}
 h1{font-size:20px;margin:0 0 4px} .sub{color:var(--mut);font-size:13px;margin:0 0 16px}
 .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
-.kpi{background:var(--card);border:1px solid var(--line);border-top:3px solid var(--accent);border-radius:var(--r);padding:13px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:13px}
 .kpi .lab{font-size:11.5px;color:var(--mut);margin-bottom:6px}
 .kpi .val{font-size:21px;font-weight:800;font-variant-numeric:tabular-nums}
 .kpi .s2{font-size:11.5px;color:var(--mut);margin-top:4px}
@@ -29,12 +29,12 @@ th,td{padding:9px 6px;text-align:right;border-bottom:1px solid #f0f0f0;font-vari
 th{color:var(--mut);font-size:11.5px;font-weight:600}
 .empty{text-align:center;color:var(--mut);padding:24px;font-size:13px}
 .pill{display:inline-block;padding:2px 9px;border-radius:99px;font-size:11.5px;background:#f3f4f6;color:var(--mut)}
-.pill.ok{background:#dcfce7;color:var(--ok)} .pill.low{background:#f3f4f6;color:#374151} .pill.out{background:#fee2e2;color:var(--bad)}
+.pill.ok{background:#dcfce7;color:var(--ok)} .pill.low{background:#f3f4f6;color:#374151} .pill.out{background:#ffffff;border:1px solid #fca5a5;color:var(--bad)}
 .rowbar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:10px}
 .rowbar input,.rowbar select{background:#ffffff;border:1px solid var(--line);border-radius:9px;padding:8px 11px;font:inherit}
 .rowbar .sp{flex:1}
 .props{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px}
-.prop{background:var(--card);border:1px solid var(--line);border-top:3px solid var(--accent);border-radius:var(--r);padding:14px}
+.prop{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px}
 .prop h3{margin:0 0 3px;font-size:16px} .prop .ad{color:var(--mut);font-size:12px;margin-bottom:10px}
 .units{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
 .uchip{font-size:11.5px;padding:4px 8px;border-radius:8px;background:#f3f4f6;color:var(--txt);border:1px solid var(--line)}
@@ -45,7 +45,7 @@ th{color:var(--mut);font-size:11.5px;font-weight:600}
 .months{display:flex;gap:5px;flex-wrap:wrap;margin:8px 0}
 .mchip{font-size:11.5px;padding:4px 8px;border-radius:8px;background:#ffffff;border:1px solid var(--line)}
 .mchip.paid{background:#dcfce7;border-color:#cfe8d3;color:var(--ok)}
-.mchip.due{background:#fee2e2;border-color:#f3cccc;color:var(--bad)}
+.mchip.due{background:#ffffff;border:1px solid #fca5a5;border-color:#fca5a5;color:var(--bad)}
 .field{display:flex;flex-direction:column;gap:5px}
 .field label{font-size:11.5px;color:var(--mut)}
 .field input,.field select,.field textarea{background:#ffffff;border:1px solid var(--line);border-radius:9px;padding:9px 11px;font:inherit;width:100%}
