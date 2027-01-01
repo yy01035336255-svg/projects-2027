@@ -2,5 +2,6 @@
   {"slug":"businessos","name":"BusinessOS","tagline":"نظام تشغيل الأعمال — مبيعات ومشتريات ومخزون وعملاء ومصروفات وتقارير أرباح","status":"ready"},
   {"slug":"buildflow","name":"BuildFlow","tagline":"إدارة مشاريع المقاولات والتشطيبات — مراحل وخامات وعمالة ومستخلصات وميزانية","status":"ready"},
   {"slug":"clientsphere","name":"ClientSphere","tagline":"عملاء ومشاريع وفواتير ومستحقات للمستقلين والوكالات — مع أعمار الديون والتحصيل","status":"ready"},
-  {"slug":"stockpilot","name":"StockPilot","tagline":"مخازن متعددة وحركة أصناف وتنبيهات إعادة الطلب وتقييم المخزون","status":"ready"}
+  {"slug":"stockpilot","name":"StockPilot","tagline":"مخازن متعددة وحركة أصناف وتنبيهات إعادة الطلب وتقييم المخزون","status":"ready"},
+  {"slug":"propertyflow","name":"PropertyFlow","tagline":"عقارات ووحدات وعقود إيجار وتحصيل شهري ومتأخرات وصيانة","status":"ready"}
 ]
