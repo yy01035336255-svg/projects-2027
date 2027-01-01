@@ -52,5 +52,11 @@
     "name": "SecureOps",
     "tagline": "أصول وثغرات ومخاطر وخطة معالجة وتقرير أمني",
     "status": "ready"
+  },
+  {
+    "slug": "docuvault",
+    "name": "DocuVault",
+    "tagline": "مستندات وعقود بتواريخ انتهاء وتنبيهات تجديد وبحث وتصنيفات",
+    "status": "ready"
   }
 ]
