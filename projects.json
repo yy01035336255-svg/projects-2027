@@ -1,3 +1,4 @@
 [
-  {"slug":"businessos","name":"BusinessOS","tagline":"نظام تشغيل الأعمال — مبيعات ومشتريات ومخزون وعملاء ومصروفات وتقارير أرباح","status":"ready"}
+  {"slug":"businessos","name":"BusinessOS","tagline":"نظام تشغيل الأعمال — مبيعات ومشتريات ومخزون وعملاء ومصروفات وتقارير أرباح","status":"ready"},
+  {"slug":"buildflow","name":"BuildFlow","tagline":"إدارة مشاريع المقاولات والتشطيبات — مراحل وخامات وعمالة ومستخلصات وميزانية","status":"ready"}
 ]
