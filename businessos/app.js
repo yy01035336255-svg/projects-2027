@@ -7,7 +7,9 @@ const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
 const uid = () => Math.random().toString(36).slice(2, 9);
 const money = n => (Math.round((Number(n) || 0) * 100) / 100).toLocaleString('en-US', { minimumFractionDigits: 0, maximumFractionDigits: 2 });
 const num = n => Number(n) || 0;
-const today = () => new Date().toISOString().slice(0, 10);
+const pad2 = n => String(n).padStart(2, '0');
+const ymd = d => d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate());
+const today = () => ymd(new Date());
 const monthOf = d => (d || '').slice(0, 7);
 const MONTHS = ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو', 'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر'];
 
@@ -56,10 +58,11 @@ function seed() {
   const expenses = [];
   for (let back = 5; back >= 0; back--) {
     const base = new Date(now.getFullYear(), now.getMonth() - back, 1);
-    const ym = base.toISOString().slice(0, 7);
+    const ym = ymd(base).slice(0, 7);
+    const maxDay = back === 0 ? now.getDate() : 28;
     const perMonth = 4 + Math.floor(Math.random() * 3);
     for (let i = 0; i < perMonth; i++) {
-      const day = String(2 + Math.floor(Math.random() * 25)).padStart(2, '0');
+      const day = pad2(Math.min(1 + Math.floor(Math.random() * 26), maxDay));
       const items = [];
       const nItems = 1 + Math.floor(Math.random() * 3);
       for (let j = 0; j < nItems; j++) {
@@ -81,7 +84,7 @@ function seed() {
     if (back < 3) expenses.push({ id: uid(), date: ym + '-20', category: 'مواصلات', amount: 250, note: 'توصيل طلبات' });
   }
   const purchases = [{
-    id: uid(), date: new Date(now.getFullYear(), now.getMonth(), 3).toISOString().slice(0, 10),
+    id: uid(), date: ymd(new Date(now.getFullYear(), now.getMonth(), Math.min(3, now.getDate()))),
     supplierId: suppliers[0].id,
     items: [{ productId: id(0), qty: 20, cost: 85 }, { productId: id(1), qty: 60, cost: 22 }],
     total: 20 * 85 + 60 * 22
