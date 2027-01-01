@@ -23,7 +23,7 @@ h1{font-size:20px;margin:0 0 4px} .sub{color:var(--mut);font-size:13px;margin:0 
 .kpi .val{font-size:21px;font-weight:800;font-variant-numeric:tabular-nums}
 .kpi .s2{font-size:11.5px;color:var(--mut);margin-top:4px}
 .kpi.bad .val{color:var(--bad)} .kpi.ok .val{color:var(--ok)} .kpi.warn .val{color:var(--warn)}
-.panel{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:12px 14px;margin-top:14px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:12px 14px;margin-top:14px;overflow-x:auto}
 table{width:100%;border-collapse:collapse;font-size:13.5px}
 th,td{padding:9px 6px;text-align:right;border-bottom:1px solid #f0f0f0;font-variant-numeric:tabular-nums}
 th{color:var(--mut);font-size:11.5px;font-weight:600}
