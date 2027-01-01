@@ -394,7 +394,7 @@ function saleForm() {
       <select name="pid">${opts(S.products, '', 'id', 'name')}</select>
       <input type="number" name="qty" value="1" min="1" step="1">
       <input type="number" name="price" placeholder="السعر" step="0.01">
-      <button type="button" class="btn sm" data-act="rmRow">✕</button>
+      <button type="button" class="btn sm" data-act="rmRow">×</button>
     </div>`;
   const body = `
     <div class="f2">
@@ -442,7 +442,7 @@ function purchaseForm() {
       <select name="pid">${opts(S.products, '', 'id', 'name')}</select>
       <input type="number" name="qty" value="1" min="1" step="1">
       <input type="number" name="cost" placeholder="التكلفة" step="0.01">
-      <button type="button" class="btn sm" data-act="rmRow">✕</button>
+      <button type="button" class="btn sm" data-act="rmRow">×</button>
     </div>`;
   const body = `
     <div class="f2">

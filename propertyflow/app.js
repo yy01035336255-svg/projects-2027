@@ -203,7 +203,7 @@ function viewCollect() {
         const before = m < t.start.slice(0, 7);
         if (before) return '<td style="color:var(--mut)">—</td>';
         const ok = paid >= num(u.rent);
-        return `<td><button class="mchip ${ok ? 'paid' : 'due'}" data-paycell="${u.id}|${m}" style="border-width:1px;cursor:pointer">${ok ? '✓ مدفوع' : 'تحصيل'}</button></td>`;
+        return `<td><button class="mchip ${ok ? 'paid' : 'due'}" data-paycell="${u.id}|${m}" style="border-width:1px;cursor:pointer">${ok ? 'مدفوع' : 'تحصيل'}</button></td>`;
       }).join('')}</tr>`;
     }).join('')}</tbody></table>
   </div>`;

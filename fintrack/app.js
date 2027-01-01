@@ -196,9 +196,9 @@ function viewForecast() {
   <p class="sub">محسوب من الاستحقاقات المفتوحة — 8 أسابيع قدام. الرصيد الحالي ${money(cashTotal())} ج.م.</p>
   <div class="panel" style="margin-top:0">
     <svg class="chart" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none">
-      <path d="${area}" fill="#facc1533" stroke="none"></path>
-      <path d="${line}" fill="none" stroke="#2b2617" stroke-width="2.5"></path>
-      ${pts.map((p, k) => `<circle cx="${x(k).toFixed(1)}" cy="${y(p.val).toFixed(1)}" r="3.5" fill="#2b2617"></circle>`).join('')}
+      <path d="${area}" fill="#1e3a8a33" stroke="none"></path>
+      <path d="${line}" fill="none" stroke="#111827" stroke-width="2.5"></path>
+      ${pts.map((p, k) => `<circle cx="${x(k).toFixed(1)}" cy="${y(p.val).toFixed(1)}" r="3.5" fill="#111827"></circle>`).join('')}
     </svg>
     <div class="legend">${pts.map(p => `<span>${p.label}: <b>${money(p.val)}</b></span>`).join('')}</div>
   </div>

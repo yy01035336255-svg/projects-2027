@@ -47,7 +47,7 @@ const near30 = () => inDays(30);
 const activeValue = () => S.docs.filter(d => dleft(d) >= 0 && d.value > 0).reduce((a, d) => a + num(d.value), 0);
 const allTags = () => { const m = {}; S.docs.forEach(d => (d.tags || []).forEach(t => m[t] = (m[t] || 0) + 1)); return Object.entries(m).sort((a, b) => b[1] - a[1]); };
 const statusOf = d => { const x = dleft(d); return x < 0 ? { cls: 'bad', txt: 'منتهي', x } : x <= 7 ? { cls: 'bad', txt: 'ينتهي قريبًا', x } : x <= 30 ? { cls: 'warn', txt: 'قبل الانتهاء', x } : { cls: 'ok', txt: 'ساري', x }; };
-const iconOf = t => t === 'عقد' ? '✎' : t === 'تأمين' ? '⛨' : t === 'ترخيص' ? '☰' : t === 'شهادة' ? '⛭' : t === 'فاتورة' ? '₪' : '▤';
+const iconOf = t => t === 'عقد' ? '' : t === 'تأمين' ? '' : t === 'ترخيص' ? 'القائمة' : t === 'شهادة' ? '' : t === 'فاتورة' ? '' : '';
 
 function toast(m) { const t = $('#toast'); t.textContent = m; t.hidden = false; clearTimeout(t._h); t._h = setTimeout(() => t.hidden = true, 2200); }
 function download(name, text, type) {
@@ -74,7 +74,6 @@ function render() {
 function docRow(d) {
   const st = statusOf(d);
   return `<div class="doc">
-    <div class="ic">${iconOf(d.type)}</div>
     <div style="flex:1;min-width:150px">
       <div class="ttl">${d.title}</div>
       <div class="mt">${d.type} · ${d.party || '—'}${d.value ? ' · ' + money(d.value) + ' ج.م' : ''}</div>
@@ -117,7 +116,7 @@ function viewDocs() {
   <div class="rowbar">
     <select id="fType">${types.map(t => `<option value="${t}" ${fType === t ? 'selected' : ''}>${t === 'all' ? 'كل الأنواع' : t}</option>`).join('')}</select>
     <select id="sort"><option value="expiry" ${sort === 'expiry' ? 'selected' : ''}>الأقرب انتهاءً</option><option value="value" ${sort === 'value' ? 'selected' : ''}>الأعلى قيمة</option></select>
-    ${fTag ? `<button class="btn sm" id="clearTag">إزالة تصنيف: ${fTag} ✕</button>` : ''}
+    ${fTag ? `<button class="btn sm" id="clearTag">إزالة تصنيف: ${fTag}</button>` : ''}
     <div class="sp"></div><span style="font-size:12.5px;color:var(--mut)">${rows.length} نتيجة</span>
     <button class="btn sm" id="csvDocs">CSV</button></div>
   <div class="docs">${rows.length ? rows.map(docRow).join('') : '<div class="empty">لا نتائج — جرّب كلمة تانية</div>'}</div>`;

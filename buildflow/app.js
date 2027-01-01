@@ -163,7 +163,7 @@ function renderList() {
       const sp = spent(p), pr = progress(p), over2 = sp > num(p.budget);
       return `<div class="pcard" data-open="${p.id}">
         <h3>${p.name}</h3>
-        <div class="cl">${p.client} · ${p.start} ← ${p.end} ${statusTag(p.status)}</div>
+        <div class="cl">${p.client} · ${p.start} – ${p.end} ${statusTag(p.status)}</div>
         <div class="prog"><i style="width:${pr}%"></i></div>
         <div class="pline"><span>الإنجاز ${pr}%</span><span>${money(sp)} / ${money(p.budget)} ج.م</span></div>
         <div class="pline" style="margin-top:6px">
@@ -188,7 +188,7 @@ function renderProject(id) {
   const sp = spent(p), pr = progress(p), col = collected(p);
   const tabs = [['stages', 'المراحل'], ['materials', 'الخامات'], ['labor', 'العمالة'], ['expenses', 'المصروفات'], ['claims', 'المستخلصات'], ['report', 'تقرير المشروع']];
   $('#app').innerHTML = `
-  <button class="back" id="back">← كل المشاريع</button>
+  <button class="back" id="back">– كل المشاريع</button>
   <h1>${p.name} ${statusTag(p.status)}</h1>
   <p class="sub">${p.client} · من ${p.start} إلى ${p.end}</p>
   <div class="grid kpis">

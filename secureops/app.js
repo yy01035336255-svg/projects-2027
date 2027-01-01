@@ -103,7 +103,7 @@ function viewDash() {
   const open = openV();
   const sevs = ['critical', 'high', 'medium', 'low'];
   const maxSev = Math.max(1, ...sevs.map(s => sevCount(s)));
-  const colOf = { critical: 'var(--crit)', high: 'var(--high)', medium: 'var(--yellow)', low: 'var(--low)' };
+  const colOf = { critical: 'var(--crit)', high: 'var(--high)', medium: 'var(--accent)', low: 'var(--low)' };
   const topAssets = [...S.assets].map(a => ({ a, s: score(a) })).sort((x, y) => y.s - x.s).slice(0, 4);
   const od = overdue();
   return `
@@ -163,7 +163,7 @@ function viewAssets() {
   return `<div class="rowbar"><b style="font-size:16px">الأصول (${S.assets.length})</b><button class="btn dark" id="btnNewAsset">+ أصل</button><div class="sp"></div><button class="btn sm" id="csvAssets">CSV</button></div>
   <div class="cards" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px">
     ${S.assets.map(a => { const s = score(a), n = openV().filter(v => v.assetId === a.id).length; return `
-      <div class="pcard" style="background:var(--card);border:1px solid var(--line);border-top:3px solid var(--yellow);border-radius:15px;padding:13px">
+      <div class="pcard" style="background:var(--card);border:1px solid var(--line);border-top:3px solid var(--accent);border-radius:15px;padding:13px">
         <div style="display:flex;gap:10px;align-items:center">
           <div class="score" style="color:${scoreColor(s)};border-color:${scoreColor(s)}33;background:${scoreColor(s)}14">${s}</div>
           <div style="flex:1"><div style="font-weight:700">${a.name}</div><div class="mt" style="font-size:11.5px;color:var(--mut)">${a.type} · ${a.ip}</div></div>

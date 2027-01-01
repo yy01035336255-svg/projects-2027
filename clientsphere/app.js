@@ -135,7 +135,7 @@ function overview(c, invs, prs) {
     <div class="kpi ok"><div class="lab">محصّل</div><div class="val">${money(paid)}</div></div>
     <div class="kpi ${due ? 'bad' : ''}"><div class="lab">متبقي</div><div class="val">${money(due)}</div></div>
   </div>
-  <div style="height:10px;background:#f4ebd2;border-radius:99px;overflow:hidden;margin-bottom:16px"><i style="display:block;height:100%;width:${pct}%;background:#2b2617"></i></div>
+  <div style="height:10px;background:#f0f0f0;border-radius:99px;overflow:hidden;margin-bottom:16px"><i style="display:block;height:100%;width:${pct}%;background:#111827"></i></div>
   <table><thead><tr><th>آخر الفواتير</th><th>الاستحقاق</th><th>المبلغ</th><th>الحالة</th></tr></thead>
   <tbody>${invs.slice(0, 4).length ? invs.slice(0, 4).map(i => `<tr><td>${i.number}</td><td>${i.due}</td><td>${money(invTotal(i))}</td><td>${stPill(i)}</td></tr>`).join('') : '<tr><td colspan="4" class="empty">لا فواتير</td></tr>'}</tbody></table>`;
 }
@@ -195,7 +195,7 @@ function bind() {
 }
 
 function newInvoice(c) {
-  const rowHTML = () => `<div class="irow"><input name="desc" placeholder="البيان"><input type="number" name="qty" value="1" step="0.5"><input type="number" name="rate" placeholder="السعر"><button type="button" class="btn sm" data-rm>✕</button></div>`;
+  const rowHTML = () => `<div class="irow"><input name="desc" placeholder="البيان"><input type="number" name="qty" value="1" step="0.5"><input type="number" name="rate" placeholder="السعر"><button type="button" class="btn sm" data-rm>×</button></div>`;
   openModal('فاتورة جديدة — ' + c.name, `
     <div class="f3">
       <div class="field"><label>رقم الفاتورة</label><input name="number" value="INV-${String(S.seq).padStart(3, '0')}" required></div>

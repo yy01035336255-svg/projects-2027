@@ -141,7 +141,7 @@ function viewOrders() {
       <td>${money(oRev(o))}</td><td>${money(o.shipCost)}</td>
       <td style="color:${oProfit(o) >= 0 ? 'var(--ok)' : 'var(--bad)'}">${money(oProfit(o))}</td>
       <td>${stPill(o.status)}</td>
-      <td style="white-space:nowrap"><select data-status="${o.id}" style="font:inherit;padding:4px;border-radius:7px;border:1px solid var(--line);background:#fffdf7">
+      <td style="white-space:nowrap"><select data-status="${o.id}" style="font:inherit;padding:4px;border-radius:7px;border:1px solid var(--line);background:#ffffff">
         ${['new', 'shipped', 'delivered', 'returned'].map(s => `<option value="${s}" ${o.status === s ? 'selected' : ''}>${s === 'new' ? 'جديد' : s === 'shipped' ? 'مشحون' : s === 'delivered' ? 'مُسلَّم' : 'مرتجع'}</option>`).join('')}
       </select></td></tr>`).join('') : '<tr><td colspan="9" class="empty">لا توجد طلبات</td></tr>'}</tbody></table>
   </div>`;
@@ -214,7 +214,7 @@ function orderForm() {
     <select name="pid">${S.products.map(p => `<option value="${p.id}">${p.name} — ${money(p.price)}</option>`).join('')}</select>
     <input type="number" name="qty" value="1" min="1">
     <input type="number" name="price" placeholder="السعر">
-    <button type="button" class="btn sm" data-rm>✕</button></div>`;
+    <button type="button" class="btn sm" data-rm>×</button></div>`;
   openModal('طلب جديد', `
     <div class="f3">
       <div class="field"><label>رقم الطلب</label><input name="no" value="ORD-${1000 + S.orders.length + 1}" required></div>

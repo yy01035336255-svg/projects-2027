@@ -164,7 +164,7 @@ function viewAtt() {
     <input type="month" id="attMonth" value="${attMonth}">
     <div class="sp"></div><button class="btn sm" id="csvAtt">CSV</button>
     <button class="btn sm" id="markAll">تسجيل حضور الكل النهاردة</button></div>
-  <p class="sub">${S.attendance.some(a => a.date.slice(0, 7) === attMonth) ? "" : "مفيش سجلات حضور في الشهر ده — اختار شهر تاني من فوق. "}اضغط على الخلية لتغيير الحالة: حضور ← تأخير ← غياب ← إجازة ← فاضي. الجمعة بتتسجل إجازة أسبوعية.</p>
+  <p class="sub">${S.attendance.some(a => a.date.slice(0, 7) === attMonth) ? "" : "مفيش سجلات حضور في الشهر ده — اختار شهر تاني من فوق. "}اضغط على الخلية لتغيير الحالة: حضور – تأخير – غياب – إجازة – فاضي. الجمعة بتتسجل إجازة أسبوعية.</p>
   <div class="panel gridwrap" style="margin-top:0">
     <table class="attgrid">
       <thead><tr><th style="text-align:right">الموظف</th>${days.map(d => `<th>${d}</th>`).join('')}<th>حضور</th><th>غياب</th></tr></thead>
@@ -174,7 +174,7 @@ function viewAtt() {
         ${days.map(d => {
           const st = attOf(e.id, dstr(attMonth, d));
           const cls = st === 'present' ? 'p' : st === 'absent' ? 'a' : st === 'late' ? 'l' : st === 'leave' ? 'v' : '';
-          const lab = st === 'present' ? '✓' : st === 'absent' ? 'غ' : st === 'late' ? 'ت' : st === 'leave' ? 'إ' : '·';
+          const lab = st === 'present' ? 'ح' : st === 'absent' ? 'غ' : st === 'late' ? 'ت' : st === 'leave' ? 'إ' : '·';
           return `<td><div class="cell ${cls}" data-att="${e.id}|${dstr(attMonth, d)}">${lab}</div></td>`;
         }).join('')}
         <td style="text-align:center;color:var(--ok)">${p}</td><td style="text-align:center;color:var(--bad)">${a}</td></tr>`;
