@@ -48,6 +48,7 @@ function seed() {
   // توريدات جديدة
   [[0, 80], [2, 40], [3, 30], [6, 25], [8, 4]].forEach(([i, q], k) => mv('in', i, q, '', warehouses[0].id, dAgo(12 - k), 'توريد مورد'));
   [[1, 120], [4, 200]].forEach(([i, q], k) => mv('in', i, q, '', warehouses[1].id, dAgo(8 - k), 'توريد مورد'));
+  [[8, 174], [3, 130]].forEach(([i, q], k) => mv('out', i, q, warehouses[0].id, '', dAgo(4 - k), 'صرف عميل كبير'));
   return { warehouses, items, moves, v: 1 };
 }
 
