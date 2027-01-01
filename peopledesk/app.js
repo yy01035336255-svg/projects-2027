@@ -36,15 +36,20 @@ function seed() {
   const ym = thisMonth();
   const dim = daysIn(ym);
   const dayNow = new Date().getDate();
-  employees.forEach((e, ei) => {
-    for (let d = 1; d <= Math.min(dim, dayNow); d++) {
-      const date = dstr(ym, d);
-      const wd = new Date(date).getDay();
-      if (wd === 5) continue; // الجمعة
-      const r = (ei * 7 + d * 3) % 17;
-      const status = r === 0 ? 'absent' : r === 1 || r === 2 ? 'late' : 'present';
-      attendance.push({ id: uid(), empId: e.id, date, status });
-    }
+  const prev = (() => { const d = new Date(+ym.slice(0, 4), +ym.slice(5, 7) - 2, 1); return d.getFullYear() + '-' + pad2(d.getMonth() + 1); })();
+  [prev, ym].forEach(m => {
+    const dimM = daysIn(m);
+    const maxD = m === ym ? dayNow : dimM;
+    employees.forEach((e, ei) => {
+      for (let d = 1; d <= maxD; d++) {
+        const date = dstr(m, d);
+        const wd = new Date(date).getDay();
+        if (wd === 5) continue; // الجمعة
+        const r = (ei * 7 + d * 3) % 17;
+        const status = r === 0 ? 'absent' : r === 1 || r === 2 ? 'late' : 'present';
+        attendance.push({ id: uid(), empId: e.id, date, status });
+      }
+    });
   });
   const leaves = [
     { id: uid(), empId: employees[1].id, type: 'سنوية', from: dstr(ym, Math.max(1, dayNow - 2)), to: dstr(ym, Math.min(dim, dayNow + 1)), days: 4, status: 'approved' },
