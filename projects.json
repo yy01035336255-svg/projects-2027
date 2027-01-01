@@ -4,5 +4,6 @@
   {"slug":"clientsphere","name":"ClientSphere","tagline":"عملاء ومشاريع وفواتير ومستحقات للمستقلين والوكالات — مع أعمار الديون والتحصيل","status":"ready"},
   {"slug":"stockpilot","name":"StockPilot","tagline":"مخازن متعددة وحركة أصناف وتنبيهات إعادة الطلب وتقييم المخزون","status":"ready"},
   {"slug":"propertyflow","name":"PropertyFlow","tagline":"عقارات ووحدات وعقود إيجار وتحصيل شهري ومتأخرات وصيانة","status":"ready"},
-  {"slug":"fintrack","name":"FinTrack Pro","tagline":"فواتير ومستحقات وأعمار ديون وتدفق نقدي متوقع 8 أسابيع","status":"ready"}
+  {"slug":"fintrack","name":"FinTrack Pro","tagline":"فواتير ومستحقات وأعمار ديون وتدفق نقدي متوقع 8 أسابيع","status":"ready"},
+  {"slug":"peopledesk","name":"PeopleDesk","tagline":"موظفين وحضور شهري وإجازات ورواتب محسوبة من الحضور الفعلي","status":"ready"}
 ]
