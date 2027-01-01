@@ -71,7 +71,7 @@ tbody tr:hover{background:#fff8e4}
 .empty{color:var(--mut); text-align:center; padding:26px 10px; font-size:13px}
 .pill{display:inline-block; padding:3px 9px; border-radius:99px; font-size:12px; background:#f3f4f6; color:var(--mut)}
 .pill.ok{background:#dcfce7; color:var(--ok)}
-.pill.low{background:#ffedd5; color:var(--warn)}
+.pill.low{background:#f3f4f6; color:#374151}
 .pill.out{background:#fee2e2; color:var(--bad)}
 .toolbar{display:flex; gap:8px; align-items:center; margin-bottom:12px; flex-wrap:wrap}
 .toolbar input[type=search],.toolbar select{
