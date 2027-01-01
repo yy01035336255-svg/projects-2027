@@ -183,7 +183,7 @@ function viewDash() {
   <h2 class="sec">الإيرادات مقابل المصروفات — 6 شهور</h2>
   <div class="card">
     ${chart6()}
-    <div class="legend"><span><i class="dot" style="background:var(--acc)"></i>إيرادات</span><span><i class="dot" style="background:#3d5a70"></i>مصروفات</span></div>
+    <div class="legend"><span><i class="dot" style="background:var(--ink)"></i>إيرادات</span><span><i class="dot" style="background:var(--tan)"></i>مصروفات</span></div>
   </div>
 
   <div class="row2" style="margin-top:14px">

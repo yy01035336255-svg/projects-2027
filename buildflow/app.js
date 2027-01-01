@@ -88,7 +88,7 @@ function seed() {
     { id: uid(), name: 'محارة وبلوك', planCost: 500000, pct: 20 },
     { id: uid(), name: 'تشطيبات', planCost: 700000, pct: 0 }
   ];
-  p4.materials = [{ id: uid(), date: d(11, 20), name: 'حديد تسليح', qty: 85, unit: 'طن', unitCost: 21000, stageId: p4.stages[0].id }];
+  p4.materials = [{ id: uid(), date: d(11, 20), name: 'حديد تسليح', qty: 55, unit: 'طن', unitCost: 21000, stageId: p4.stages[0].id }];
   p4.labor = [{ id: uid(), date: d(11, 28), worker: 'مقاول باطن — هيكل', days: 60, rate: 1200, stageId: p4.stages[0].id }];
   p4.claims = [{ id: uid(), date: d(11, 25), amount: 600000, note: 'دفعة توقيع' }];
 
