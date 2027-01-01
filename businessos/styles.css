@@ -27,8 +27,8 @@ body{
   display:flex; align-items:center; gap:10px; background:transparent; color:var(--mut);
   border:0; border-right:3px solid transparent; padding:11px 12px; border-radius:11px; font:inherit; cursor:pointer; text-align:right; width:100%;
 }
-.nitem:hover{background:#fdf4dd; color:var(--txt)}
-.nitem.active{background:#fdf4dd; color:var(--txt); border-right-color:var(--accent); font-weight:700}
+.nitem:hover{background:#f5f5f4; color:var(--txt)}
+.nitem.active{background:#f5f5f4; color:var(--txt); border-right-color:var(--accent); font-weight:700}
 .nitem .ic{width:18px; text-align:center; opacity:.75}
 .sidefoot{margin-top:auto; display:flex; flex-direction:column; gap:8px}
 .ghost{background:#ffffff; color:var(--txt); border:1px solid var(--line); padding:9px 10px; border-radius:10px; font:inherit; cursor:pointer}
@@ -48,7 +48,7 @@ body{
 }
 .btn:hover{border-color:var(--tan); background:#ffffff}
 .btn.primary{background:var(--ink); color:#ffffff; border:1px solid var(--ink); font-weight:700}
-.btn.primary:hover{background:#3b3320}
+.btn.primary:hover{background:#111827}
 .btn.sm{padding:6px 10px; font-size:13px}
 .btn.danger{color:var(--bad); border-color:#fca5a5; background:#ffffff}
 .view{padding:20px 22px 60px}
@@ -67,7 +67,7 @@ h2.sec{font-size:16px; margin:22px 0 10px; font-weight:700}
 table{width:100%; border-collapse:collapse; font-size:14px}
 th,td{padding:10px 8px; text-align:right; border-bottom:1px solid var(--line); font-variant-numeric:tabular-nums}
 th{color:var(--mut); font-weight:600; font-size:12px}
-tbody tr:hover{background:#fff8e4}
+tbody tr:hover{background:#f9fafb}
 .empty{color:var(--mut); text-align:center; padding:26px 10px; font-size:13px}
 .pill{display:inline-block; padding:3px 9px; border-radius:99px; font-size:12px; background:#f3f4f6; color:var(--mut)}
 .pill.ok{background:#dcfce7; color:var(--ok)}
@@ -117,4 +117,12 @@ tbody tr:hover{background:#fff8e4}
   .top{padding:12px 14px}
   .irow{grid-template-columns:1fr 1fr}
   .f2{grid-template-columns:1fr}
+}
+
+@media(max-width:820px){
+  .tabs{flex-wrap:nowrap!important;white-space:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;padding-bottom:2px}
+  .tab{flex:0 0 auto;white-space:nowrap}
+  .panel{overflow-x:auto;-webkit-overflow-scrolling:touch}
+  table{min-width:520px}
+  th,td{padding:7px 5px;font-size:12px;white-space:nowrap}
 }
